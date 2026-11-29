@@ -34,9 +34,11 @@ function initHeader() {
 function initLiveMockups(animate) {
   const clock = $('[data-clock]');
   const rows = $$('.pray__row');
-  const countdown = $('[data-countdown]');
+  // Wedding card: counts the time since data-since (or down to data-countdown, if a future date is used).
+  const countdown = $('[data-since], [data-countdown]');
   if (clock || countdown) {
-    const target = countdown ? new Date(countdown.dataset.countdown) : null;
+    const target = countdown ? new Date(countdown.dataset.since || countdown.dataset.countdown) : null;
+    const countUp = Boolean(countdown?.dataset.since);
     const cells = countdown ? $$('strong', countdown) : [];
     const tick = () => {
       const now = new Date();
@@ -47,7 +49,7 @@ function initLiveMockups(animate) {
         rows.forEach((row) => row.classList.toggle('is-next', row === next));
       }
       if (target) {
-        const s = Math.max(0, (target - now) / 1000);
+        const s = Math.max(0, (countUp ? now - target : target - now) / 1000);
         [Math.floor(s / 86400), pad(Math.floor((s % 86400) / 3600)), pad(Math.floor((s % 3600) / 60)), pad(Math.floor(s % 60))]
           .forEach((value, i) => { if (cells[i]) cells[i].textContent = value; });
       }
