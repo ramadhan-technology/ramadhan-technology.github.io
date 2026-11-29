@@ -112,7 +112,21 @@ function initFilters() {
       const button = event.target.closest('button');
       if (!button) return;
       $$('button', bentoTabs).forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-      $$('.bento .tile').forEach((tile) => tile.classList.toggle('is-dim', button.dataset.f !== 'all' && tile.dataset.k !== button.dataset.f));
+      // Real filter: tiles of the other type are hidden. The ones shown fade in, and are made fully
+      // visible even if their scroll reveal has not run yet (motion.css keeps [data-r] at opacity 0 until then).
+      const shown = [];
+      $$('.bento .tile').forEach((tile) => {
+        const show = button.dataset.f === 'all' || tile.dataset.k === button.dataset.f;
+        tile.hidden = !show;
+        if (show) shown.push(tile);
+      });
+      $('.bento').dataset.filter = button.dataset.f;
+      if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.gsap.fromTo(shown, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: 'expo.out', stagger: 0.05, overwrite: true });
+      } else {
+        shown.forEach((tile) => { tile.style.opacity = '1'; tile.style.transform = 'none'; });
+      }
+      window.ScrollTrigger?.refresh(); // page height changed
     });
   }
 
