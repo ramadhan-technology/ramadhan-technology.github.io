@@ -131,7 +131,7 @@
 
   <!-- One stylesheet. It is generated from the six files in assets/css/ by tools/build.php
        (tokens, base, layout, components, sections, motion, in that order). Edit those, not site.css. -->
-  <link rel="stylesheet" href="../assets/css/site.css?v=46c99cac">
+  <link rel="stylesheet" href="../assets/css/site.css?v=78ce2454">
 
   <!-- Runs before the page is drawn. Adds the class "js" to <html> so motion.css may hide elements that
        JavaScript will animate in. Skipped entirely when the visitor asked for reduced motion.
@@ -154,7 +154,7 @@
     "imports": {
         "../assets/js/main.js": "../assets/js/main.js?v=fbd53011",
         "../assets/js/motion/smooth-scroll.js": "../assets/js/motion/smooth-scroll.js?v=a37d7d11",
-        "../assets/js/ui.js": "../assets/js/ui.js?v=e5c8a8c9",
+        "../assets/js/ui.js": "../assets/js/ui.js?v=228fca81",
         "../assets/js/work.js": "../assets/js/work.js?v=dd2cd858"
     }
 }</script>
@@ -254,37 +254,69 @@
         <p class="hero__note" data-h><span class="dot-live" aria-hidden="true"></span> Muhammad Ramadhan · kerja remote di seluruh Malaysia</p>
       </div>
 
-      <!-- Live mini mockups: what different kinds of projects look like. Sample names and data only. -->
+      <!-- Live mini mockups, one per service: Website, Web app, AI agent. Sample names and data only.
+           The website card changes scene with the headline word: data-map lists the scene for each word, in order. -->
       <div class="stage" aria-hidden="true">
-        <div class="mock mock--pray" data-depth="1.4">
-          <span class="mock__tag">Komuniti</span>
-          <div class="pray__head"><strong>Waktu solat</strong><span class="pray__clock" data-clock>--:--</span></div>
-          <div class="pray__row" data-t="05:58"><span>Subuh</span><span>5:58</span></div>
-          <div class="pray__row" data-t="13:12"><span>Zohor</span><span>1:12</span></div>
-          <div class="pray__row" data-t="16:34"><span>Asar</span><span>4:34</span></div>
-          <div class="pray__row" data-t="19:12"><span>Maghrib</span><span>7:12</span></div>
-          <div class="pray__row" data-t="20:26"><span>Isyak</span><span>8:26</span></div>
-          <p class="mock__sample">Waktu contoh</p>
-        </div>
-        <div class="mock mock--wed" data-depth="1">
-          <span class="mock__tag">Jemputan</span>
-          <p class="wed__small">Walimatul Urus</p>
-          <p class="wed__names">Aiman<br>&amp; Sofea</p>
-          <p class="wed__date">Sabtu · 12 Disember 2026</p>
-          <div class="wed__count" data-countdown="2026-12-12T11:00:00+08:00">
-            <div><strong>00</strong><small>hari</small></div>
-            <div><strong>00</strong><small>jam</small></div>
-            <div><strong>00</strong><small>min</small></div>
-            <div><strong>00</strong><small>saat</small></div>
+        <div class="mock mock--site" data-depth="1.2" data-scene="biz" data-map="biz,shop,wed,pray,biz">
+          <span class="mock__tag">Website</span>
+          <div class="site__bar"><i></i><i></i><i></i><span>www.your-site.my</span></div>
+          <div class="scenes">
+            <div class="scene-w is-on" data-scene="biz">
+              <p class="mock__label">Bisnes</p>
+              <p class="biz__big">Alat ganti berkualiti, sampai cepat.</p>
+              <div class="biz__line"></div><div class="biz__line"></div>
+              <div class="biz__btn">Hantar pertanyaan</div>
+              <div class="biz__cards"><i></i><i></i><i></i></div>
+            </div>
+            <div class="scene-w" data-scene="shop">
+              <p class="mock__label">Kedai</p>
+              <div class="shop__img"><span class="shop__cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><i data-cart>1</i></span></div>
+              <div class="shop__row"><div><p class="shop__name">Kopi Kampung</p><p class="shop__stars">★★★★★</p></div><span class="shop__add">+ Tambah</span></div>
+              <div class="shop__more"><i></i><i></i></div>
+            </div>
+            <div class="scene-w scene-w--wed" data-scene="wed">
+              <p class="wed__small">Walimatul Urus</p>
+              <p class="wed__names">Aiman<br>&amp; Sofea</p>
+              <p class="wed__date">Sabtu · 12 Disember 2026</p>
+              <div class="wed__count" data-countdown="2026-12-12T11:00:00+08:00">
+                <div><strong>00</strong><small>hari</small></div>
+                <div><strong>00</strong><small>jam</small></div>
+                <div><strong>00</strong><small>min</small></div>
+                <div><strong>00</strong><small>saat</small></div>
+              </div>
+              <div class="wed__rsvp">RSVP</div>
+            </div>
+            <div class="scene-w" data-scene="pray">
+              <p class="mock__label">Komuniti</p>
+              <div class="pray__head"><strong>Waktu solat</strong><span class="pray__clock" data-clock>--:--</span></div>
+              <div class="pray__row" data-t="05:58"><span>Subuh</span><span>5:58</span></div>
+              <div class="pray__row" data-t="13:12"><span>Zohor</span><span>1:12</span></div>
+              <div class="pray__row" data-t="16:34"><span>Asar</span><span>4:34</span></div>
+              <div class="pray__row" data-t="19:12"><span>Maghrib</span><span>7:12</span></div>
+              <div class="pray__row" data-t="20:26"><span>Isyak</span><span>8:26</span></div>
+              <p class="mock__sample">Waktu contoh</p>
+            </div>
           </div>
-          <div class="wed__rsvp">RSVP</div>
         </div>
-        <div class="mock mock--shop" data-depth="1.8">
-          <span class="mock__tag">Kedai</span>
-          <div class="shop__img"><span class="shop__cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><i data-cart>1</i></span></div>
-          <div class="shop__row"><div><p class="shop__name">Kopi Kampung</p><p class="shop__stars">★★★★★</p></div><span class="shop__add">+ Tambah</span></div>
+
+        <div class="mock mock--app" data-depth="1.8">
+          <span class="mock__tag">Web app</span>
+          <p class="mock__label" style="margin-top:6px">Dashboard · hari ini</p>
+          <div class="app__kpis">
+            <div><small>Order</small><strong>42</strong></div>
+            <div><small>Menunggu</small><strong>7</strong></div>
+            <div><small>Selesai</small><strong>35</strong></div>
+          </div>
+          <div class="app__bars"><i style="--h:46%;--i:0"></i><i style="--h:70%;--i:1"></i><i style="--h:58%;--i:2"></i><i style="--h:92%;--i:3"></i><i style="--h:64%;--i:4"></i><i style="--h:80%;--i:5"></i><i style="--h:52%;--i:6"></i></div>
+          <div class="app__rows">
+            <div class="app__row"><span>#1043 · Pertanyaan baru</span><span class="pill pill--new">Baru</span></div>
+            <div class="app__row"><span>#1042 · Sample Trading</span><span class="pill">Dalam proses</span></div>
+            <div class="app__row"><span>#1041 · Demo Supplies</span><span class="pill pill--ok">Selesai</span></div>
+          </div>
+          <p class="mock__sample">Data contoh</p>
         </div>
-        <div class="mock mock--ai" data-depth="2.2">
+
+        <div class="mock mock--ai" data-depth="2.4">
           <span class="mock__tag">AI agent</span>
           <p class="ai__msg ai__msg--in">“Barang saya sampai rosak 😞”</p>
           <p class="ai__msg ai__msg--bot">Disusun: <b>Aduan · segera</b><br>Tiket #1042 dibuka, pasukan dimaklumkan.</p>

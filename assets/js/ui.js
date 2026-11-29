@@ -66,21 +66,30 @@ function initLiveMockups(animate) {
     }, 3200);
   }
 
-  const messages = $$('.ai__msg');
-  if (messages.length) {
-    if (!animate) { messages.forEach((m) => m.classList.add('is-on')); return; }
+  // AI card: the customer's message always stays; only the AI replies come and go, so the card is never empty.
+  const replies = $$('.ai__msg--bot');
+  if (replies.length) {
+    if (!animate) { replies.forEach((m) => m.classList.add('is-on')); return; }
     let i = 0;
     setInterval(() => {
-      if (i === messages.length) { messages.forEach((m) => m.classList.remove('is-on')); i = 0; return; }
-      messages[i++].classList.add('is-on');
-    }, 1300);
+      if (i === replies.length + 1) { replies.forEach((m) => m.classList.remove('is-on')); i = 0; return; } // one beat with both shown, then restart
+      if (i < replies.length) replies[i].classList.add('is-on');
+      i++;
+    }, 1500);
   }
 }
 
-/** The last word of the hero headline changes every few seconds. */
+/** The last word of the hero headline changes every few seconds, and the website card follows it. */
 function initRotator() {
   const words = $$('.rotator b');
   if (words.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const site = $('.mock--site');
+  const map = site ? site.dataset.map.split(',') : [];
+  const showScene = (index) => {
+    if (!site || !map[index]) return;
+    site.dataset.scene = map[index];
+    $$('.scene-w', site).forEach((scene) => scene.classList.toggle('is-on', scene.dataset.scene === map[index]));
+  };
   let i = 0;
   setInterval(() => {
     const current = words[i];
@@ -91,7 +100,8 @@ function initRotator() {
     setTimeout(() => current.classList.remove('is-out'), 700);
     words[i].classList.add('is-on');
     words[i].removeAttribute('aria-hidden');
-  }, 2400);
+    showScene(i);
+  }, 2800);
 }
 
 /** Cards light up where the pointer is. */
