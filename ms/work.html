@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="en" href="https://ramadhan-technology.github.io/work.html">
   <link rel="alternate" hreflang="ms" href="https://ramadhan-technology.github.io/ms/work.html">
   <link rel="alternate" hreflang="x-default" href="https://ramadhan-technology.github.io/work.html">
-  <meta name="theme-color" content="#E6DFD5">
+  <meta name="theme-color" content="#0E0C0B">
   <!-- Google Search Console ownership check for https://ramadhan-technology.github.io/ (added 2026-11-15). Keep it: removing it can undo the verification. -->
   <meta name="google-site-verification" content="Y5rKzQmZVrJzftSirqtqzZpSvb0yGM497enElyfdAQU">
 
@@ -33,15 +33,15 @@
   <meta property="og:image" content="https://ramadhan-technology.github.io/assets/img/og/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Ramadhan Technology: Dari manual ke sistem.">
+  <meta property="og:image:alt" content="Ramadhan Technology: Buat website, sistem web dan automasi AI untuk bisnes di Malaysia">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Preload the two fonts so the headline does not flash in a fallback font. -->
+  <!-- Preload the font so the headline does not flash in a fallback font. -->
   <link rel="preload" href="../assets/fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- One stylesheet. It is generated from the six files in assets/css/ by tools/build.php
        (tokens, base, layout, components, sections, motion, in that order). Edit those, not site.css. -->
-  <link rel="stylesheet" href="../assets/css/site.css?v=e5fca1a1">
+  <link rel="stylesheet" href="../assets/css/site.css?v=fbb81949">
 
   <!-- Runs before the page is drawn. Adds the class "js" to <html> so motion.css may hide elements that
        JavaScript will animate in. Skipped entirely when the visitor asked for reduced motion.
@@ -56,36 +56,28 @@
     }
   </script>
 
-  <!-- Libraries (self-hosted, versions in CREDITS.md). "defer" = download in parallel, run after the HTML is parsed, in this order. -->
+  <!-- Libraries (self-hosted, versions in CREDITS.md): GSAP and ScrollTrigger. "defer" = download in parallel, run after the HTML is parsed, in this order. -->
   <script defer src="../assets/vendor/gsap.min.js?v=ff86cb55"></script>
   <script defer src="../assets/vendor/ScrollTrigger.min.js?v=2e3b8c36"></script>
-  <script defer src="../assets/vendor/SplitText.min.js?v=6631fa05"></script>
   <!-- Import map: makes the browser fetch the current version of every JavaScript module (see import_map() in tools/build.php). Must come before the first module script. -->
   <script type="importmap">{
     "imports": {
-        "../assets/js/main.js": "../assets/js/main.js?v=f33dfee9",
-        "../assets/js/motion/micro.js": "../assets/js/motion/micro.js?v=b229359f",
-        "../assets/js/motion/reveal.js": "../assets/js/motion/reveal.js?v=735575f1",
-        "../assets/js/motion/sections.js": "../assets/js/motion/sections.js?v=23dfea08",
+        "../assets/js/main.js": "../assets/js/main.js?v=fbd53011",
         "../assets/js/motion/smooth-scroll.js": "../assets/js/motion/smooth-scroll.js?v=a37d7d11",
-        "../assets/js/motion/text.js": "../assets/js/motion/text.js?v=7a8203f7",
-        "../assets/js/motion/tokens.js": "../assets/js/motion/tokens.js?v=127d6581",
-        "../assets/js/webgl/hero-shaders.js": "../assets/js/webgl/hero-shaders.js?v=37693c54",
-        "../assets/js/webgl/hero.js": "../assets/js/webgl/hero.js?v=019653df",
-        "../assets/js/work.js": "../assets/js/work.js?v=d41ed4db"
+        "../assets/js/ui.js": "../assets/js/ui.js?v=99552b5c",
+        "../assets/js/work.js": "../assets/js/work.js?v=dd2cd858"
     }
 }</script>
-  <!-- Our own code. type="module" scripts are deferred too and run after the three above. -->
-  <script type="module" src="../assets/js/main.js?v=f33dfee9"></script>
+  <!-- Our own code. type="module" scripts are deferred too and run after the two above. -->
+  <script type="module" src="../assets/js/main.js?v=fbd53011"></script>
 </head>
 <body>
 
 <a class="skip-link" href="#content">Terus ke kandungan</a>
 
-<!-- SVG artwork defined once and reused with <use>. All original, drawn for this project. -->
+<!-- Logo mark "Grid R", defined once and reused with <use>. currentColor = modules, --mark-accent = the tilted foot. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <!-- Logo mark "Grid R". currentColor = module colour, --mark-accent = the tilted foot. -->
     <symbol id="mark" viewBox="0 0 50 62">
       <g fill="currentColor">
         <rect x="1" y="1" width="10" height="10" rx="1"/><rect x="13" y="1" width="10" height="10" rx="1"/><rect x="25" y="1" width="10" height="10" rx="1"/>
@@ -96,88 +88,39 @@
       </g>
       <rect x="38" y="48" width="10" height="10" rx="1" fill="var(--mark-accent, currentColor)" transform="rotate(-14 43 53)"/>
     </symbol>
-
-    <!-- The four "fragments" of a manual business. Each is drawn in a 64x64 box so they can share one grid. -->
-    <symbol id="frag-slip" viewBox="0 0 64 64">   <!-- a paper slip -->
-      <rect x="12" y="4" width="40" height="56" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/>
-      <path d="M20 18h24M20 28h24M20 38h14" stroke="currentColor" stroke-width="2.5" fill="none"/>
-    </symbol>
-    <symbol id="frag-chat" viewBox="0 0 64 64">   <!-- a chat bubble -->
-      <path d="M6 12h52v32H26l-12 10V44H6z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M16 24h32M16 33h20" stroke="currentColor" stroke-width="2.5" fill="none"/>
-    </symbol>
-    <symbol id="frag-cells" viewBox="0 0 64 64">  <!-- spreadsheet cells -->
-      <rect x="6" y="10" width="52" height="44" fill="none" stroke="currentColor" stroke-width="2.5"/>
-      <path d="M6 25h52M6 40h52M24 10v44M41 10v44" stroke="currentColor" stroke-width="2.5" fill="none"/>
-    </symbol>
-    <symbol id="frag-note" viewBox="0 0 64 64">   <!-- a sticky note -->
-      <path d="M10 10h44v32L42 54H10z" fill="currentColor"/>
-    </symbol>
-
-    <!-- One small illustration per service. -->
-    <symbol id="art-web" viewBox="0 0 160 100">   <!-- a browser window made of modules -->
-      <rect x="2" y="2" width="156" height="96" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
-      <path d="M2 20h156" stroke="currentColor" stroke-width="2"/>
-      <rect x="12" y="8" width="6" height="6" fill="currentColor"/><rect x="22" y="8" width="6" height="6" fill="currentColor"/>
-      <rect x="14" y="32" width="70" height="12" fill="currentColor"/>
-      <rect x="14" y="50" width="46" height="6" fill="currentColor" opacity=".5"/>
-      <rect x="14" y="68" width="34" height="14" rx="7" fill="var(--color-accent)"/>
-      <rect x="100" y="32" width="44" height="50" fill="none" stroke="currentColor" stroke-width="2"/>
-    </symbol>
-    <symbol id="art-app" viewBox="0 0 160 100">   <!-- a table of records with one row highlighted -->
-      <rect x="2" y="2" width="156" height="96" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
-      <path d="M2 26h156M2 50h156M2 74h156M52 2v96M108 2v96" stroke="currentColor" stroke-width="2" opacity=".55"/>
-      <rect x="3" y="51" width="154" height="22" fill="var(--color-accent)"/>
-      <rect x="12" y="11" width="28" height="6" fill="currentColor"/><rect x="62" y="11" width="34" height="6" fill="currentColor"/><rect x="118" y="11" width="24" height="6" fill="currentColor"/>
-    </symbol>
-    <symbol id="art-ai" viewBox="0 0 160 100">    <!-- a workflow: three steps joined by lines -->
-      <path d="M34 50h30M96 50h30" stroke="currentColor" stroke-width="2"/>
-      <rect x="6" y="36" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
-      <rect x="64" y="34" width="32" height="32" rx="4" fill="var(--color-accent)"/>
-      <rect x="126" y="36" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
-      <path d="M80 34V14h50v22M80 66v20H30V64" stroke="currentColor" stroke-width="2" fill="none" opacity=".55"/>
-    </symbol>
   </defs>
 </svg>
 
-<header class="site-header">
-  <div class="container site-header__inner">
+<div class="grain" aria-hidden="true"></div>
+
+<header class="header">
+  <div class="wrap header__bar">
     <a class="brand" href="./" aria-label="Ramadhan Technology, kembali ke halaman utama">
-      <svg class="brand__mark" width="20" height="25" aria-hidden="true"><use href="#mark"/></svg>
-      <span class="brand__name">Ramadhan Technology</span>
+      <svg class="brand__mark" aria-hidden="true"><use href="#mark"/></svg>
+      <span>Ramadhan Technology</span>
     </a>
 
-    <!-- Desktop menu: a plain row of links (hidden on phones). -->
+    <!-- Desktop menu (hidden on phones and tablets). -->
     <nav class="nav" aria-label="Menu utama">
-      <a class="nav__link" href="./">Utama</a>
-      <a class="nav__link" href="services.html">Servis</a>
-      <a class="nav__link" href="work.html" aria-current="page">Kerja</a>
-      <a class="nav__link" href="about.html">Tentang</a>
-      <a class="nav__link" href="contact.html">Hubungi</a>
+      <a href="./">Utama</a>
+      <a href="services.html">Servis</a>
+      <a href="work.html" aria-current="page">Kerja</a>
+      <a href="about.html">Tentang</a>
+      <a href="contact.html">Hubungi</a>
     </nav>
 
-    <div class="site-header__actions">
-      <!-- Language switch: a globe plus the code of the OTHER language. One tap goes to the same page
-           in that language. It is a plain link (each language is its own page), so no JavaScript. -->
+    <div class="header__end">
+      <!-- Language switch: a plain link to the same page in the other language (each language is its own page). -->
       <a class="lang-switch" href="../work.html" lang="en" hreflang="en">
-        <svg class="lang-switch__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-          <!-- globe: outline, equator, one meridian -->
-          <g fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="12" cy="12" r="9.5"/>
-            <path d="M2.5 12h19"/>
-            <ellipse cx="12" cy="12" rx="4.2" ry="9.5"/>
-          </g>
-        </svg>
-        <!-- Screen readers hear the full sentence; sighted visitors see the short code. -->
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/></g></svg>
         <span class="visually-hidden">Switch to English</span>
         <span aria-hidden="true">EN</span>
       </a>
 
-      <a class="btn btn--small site-header__cta" href="https://wa.me/60196775621?text=Salam%2C%20saya%20nak%20bincang%20projek%20untuk%20bisnes%20saya." target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn--main header__cta" href="https://wa.me/60196775621?text=Salam%2C%20saya%20nak%20bincang%20tentang%20satu%20projek." target="_blank" rel="noopener" data-magnet>WhatsApp</a>
 
-      <!-- Phone menu: <details> is a native open/close element, so it works without JavaScript (hidden on desktop). -->
+      <!-- Phone menu: <details> opens and closes without JavaScript. -->
       <details class="menu">
-        <!-- Three bars that turn into an X when open. The word "Menu" stays for screen readers. -->
         <summary class="menu__button">
           <span class="menu__icon" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="visually-hidden">Menu</span>
@@ -196,85 +139,28 @@
 
 <main id="content">
 
-  <section class="page-head" aria-labelledby="page-title">
-    <div class="backdrop" aria-hidden="true">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMin slice" focusable="false">
-        <defs>
-          <radialGradient id="bd-glow" cx="78%" cy="18%" r="55%">
-            <stop offset="0" style="stop-color: var(--color-backdrop-glow); stop-opacity: 1"/>
-            <stop offset="1" style="stop-color: var(--color-backdrop-glow); stop-opacity: 0"/>
-          </radialGradient>
-          <linearGradient id="bd-mist" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0.45" style="stop-color: var(--color-bg); stop-opacity: 0"/>
-            <stop offset="1" style="stop-color: var(--color-bg); stop-opacity: 1"/>
-          </linearGradient>
-        </defs>
-
-        <!-- soft light and mist -->
-        <rect width="1440" height="900" fill="url(#bd-glow)"/>
-        <rect width="1440" height="900" fill="url(#bd-mist)"/>
-
-        <!-- large arcs, top left -->
-        <circle class="backdrop__line" pathLength="1" cx="40" cy="20" r="360"/>
-        <circle class="backdrop__line backdrop__line--faint" pathLength="1" cx="40" cy="20" r="470"/>
-
-        <!-- crosshair cluster, top left -->
-        <line class="backdrop__line" pathLength="1" x1="150" y1="40"  x2="150" y2="420"/>
-        <line class="backdrop__line" pathLength="1" x1="270" y1="90"  x2="270" y2="300"/>
-        <line class="backdrop__line" pathLength="1" x1="60"  y1="170" x2="420" y2="170"/>
-        <line class="backdrop__line" pathLength="1" x1="100" y1="360" x2="300" y2="360"/>
-        <circle class="backdrop__node" cx="150" cy="170" r="4"/>
-        <circle class="backdrop__node" cx="270" cy="170" r="4"/>
-        <circle class="backdrop__node backdrop__node--accent" cx="150" cy="360" r="4.5"/>
-
-        <!-- crosshair cluster, right -->
-        <line class="backdrop__line" pathLength="1" x1="1330" y1="0"   x2="1330" y2="520"/>
-        <line class="backdrop__line" pathLength="1" x1="1380" y1="60"  x2="1380" y2="380"/>
-        <line class="backdrop__line" pathLength="1" x1="1180" y1="200" x2="1440" y2="200"/>
-        <line class="backdrop__line" pathLength="1" x1="1240" y1="300" x2="1440" y2="300"/>
-        <circle class="backdrop__node" cx="1380" cy="200" r="4"/>
-        <circle class="backdrop__node" cx="1330" cy="300" r="4"/>
-
-        <!-- a small workflow: three modules joined by right-angled connectors, bottom right -->
-        <path class="backdrop__line" pathLength="1" d="M960 760 H1060 V700 H1160 V760 H1260"/>
-        <rect class="backdrop__module" x="944" y="744" width="32" height="32" rx="4"/>
-        <rect class="backdrop__module" x="1144" y="684" width="32" height="32" rx="4"/>
-        <rect class="backdrop__module backdrop__module--accent" x="1244" y="744" width="32" height="32" rx="4"/>
-
-        <!-- Grid R mark as a watermark, bottom left -->
-        <g class="backdrop__mark" transform="translate(40 560) scale(5.2)">
-          <rect x="1" y="1" width="10" height="10" rx="1"/><rect x="13" y="1" width="10" height="10" rx="1"/><rect x="25" y="1" width="10" height="10" rx="1"/>
-          <rect x="1" y="13" width="10" height="10" rx="1"/><rect x="37" y="13" width="10" height="10" rx="1"/>
-          <rect x="1" y="25" width="10" height="10" rx="1"/><rect x="13" y="25" width="10" height="10" rx="1"/><rect x="25" y="25" width="10" height="10" rx="1"/>
-          <rect x="1" y="37" width="10" height="10" rx="1"/><rect x="25" y="37" width="10" height="10" rx="1"/>
-          <rect x="1" y="49" width="10" height="10" rx="1"/>
-          <rect x="38" y="48" width="10" height="10" rx="1" transform="rotate(-14 43 53)"/>
-        </g>
-      </svg>
-    </div>
-    <div class="container">
-      <p class="section-tag">Kerja</p>
-      <h1 class="section-title page-head__title" id="page-title">Contoh kerja.</h1>
-      <p class="lead page-head__lead">Tiga projek demo untuk syarikat rekaan, dengan data contoh. Saya bina semuanya dari kosong, supaya anda boleh nampak hasil kerja saya.</p>
+  <section class="phead" aria-labelledby="page-title">
+    <div class="aurora aurora--quiet" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="eyebrow" data-h>Kerja</p>
+      <h1 class="phead__title" id="page-title" data-h>Contoh kerja.</h1>
+      <p class="lead" data-h>Tiga projek demo untuk syarikat rekaan, dengan data contoh. Saya bina semuanya dari kosong, supaya anda boleh nampak hasil kerja saya.</p>
     </div>
   </section>
 
-  <section class="section section--flush" aria-label="Kerja">
-    <div class="container">
-
-      <!-- Filter pills. Hidden until work.js runs, because without JavaScript they would do nothing. -->
-      <div class="filter" role="group" aria-label="Tunjuk projek ikut servis" hidden>
-        <button type="button" class="filter__btn" data-filter="all" aria-pressed="true">Semua</button>
-        <button type="button" class="filter__btn" data-filter="web" aria-pressed="false">Website</button>
-        <button type="button" class="filter__btn" data-filter="app" aria-pressed="false">Web App / Sistem</button>
-        <button type="button" class="filter__btn" data-filter="ai" aria-pressed="false">Automasi AI</button>
+  <section class="section section--tight-top" aria-label="Kerja">
+    <div class="wrap">
+      <div class="tabs filter" role="group" aria-label="Tunjuk projek ikut servis" data-filter hidden>
+        <button type="button" data-f="all" aria-pressed="true">Semua</button>
+        <button type="button" data-f="web" aria-pressed="false">Website</button>
+        <button type="button" data-f="app" aria-pressed="false">Sistem web</button>
+        <button type="button" data-f="ai" aria-pressed="false">Automasi AI</button>
       </div>
 
       <div class="project-grid">
-        <!-- ============================ PROJECT 01 ============================ -->
-        <article data-reveal="snap" class="project-card" id="kinetra" data-service="web" aria-labelledby="kinetra-title">
-
-          <div class="project-card__media">
+        <article class="project t-web" id="kinetra" data-k="web" aria-labelledby="kinetra-title" data-r>
+          <div class="project__media">
             <figure class="frame">
               <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i></div>
               <ul class="slides" aria-label="Kinetra Industrial Supplies" tabindex="0">
@@ -292,23 +178,20 @@
                 </li>
               </ul>
             </figure>
-            <!-- Dots: filled in by work.js (one per slide). -->
             <div class="dots" hidden></div>
           </div>
 
-          <div class="project-card__body">
-            <p class="project__meta"><span class="badge">Projek demo</span> <span class="label">Website</span></p>
-            <h2 class="project-card__title" id="kinetra-title">Kinetra Industrial Supplies</h2>
-            <p class="project-card__text">Website korporat B2B untuk sebuah pembekal industri rekaan. Ditulis tangan, dengan panel admin dan borang permintaan sebut harga (RFQ).</p>
-
-            <p class="case__label">Apa yang ada</p>
+          <div>
+            <p class="project__meta"><span class="badge">Projek demo</span> <span class="project__kind">Website</span></p>
+            <h2 id="kinetra-title">Kinetra Industrial Supplies</h2>
+            <p class="project__text">Website korporat B2B untuk sebuah pembekal industri rekaan. Ditulis tangan, dengan panel admin dan borang permintaan sebut harga (RFQ).</p>
+            <p class="label">Apa yang ada</p>
             <ul class="ticks">
               <li>Website syarikat tulis tangan</li>
               <li>Panel admin untuk urus kandungan</li>
               <li>Borang permintaan sebut harga (RFQ)</li>
             </ul>
-
-            <p class="case__label">Dibina dengan</p>
+            <p class="label">Dibina dengan</p>
             <ul class="chips">
               <li>PHP</li>
               <li>MySQL</li>
@@ -316,14 +199,11 @@
               <li>CSS</li>
               <li>JavaScript</li>
             </ul>
-
-            <p class="project-card__more"><a class="link-arrow" href="services.html#web">Menunjukkan servis: Website</a></p>
+            <p class="project__more"><a class="link-arrow" href="services.html#web">Menunjukkan servis: Website</a></p>
           </div>
         </article>
-        <!-- ============================ PROJECT 02 ============================ -->
-        <article data-reveal="snap" class="project-card" id="ironvale" data-service="app" aria-labelledby="ironvale-title">
-
-          <div class="project-card__media">
+        <article class="project t-app" id="ironvale" data-k="app" aria-labelledby="ironvale-title" data-r>
+          <div class="project__media">
             <figure class="frame">
               <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i></div>
               <ul class="slides" aria-label="Ironvale Auto Works" tabindex="0">
@@ -341,23 +221,20 @@
                 </li>
               </ul>
             </figure>
-            <!-- Dots: filled in by work.js (one per slide). -->
             <div class="dots" hidden></div>
           </div>
 
-          <div class="project-card__body">
-            <p class="project__meta"><span class="badge">Projek demo</span> <span class="label">Web App</span></p>
-            <h2 class="project-card__title" id="ironvale-title">Ironvale Auto Works</h2>
-            <p class="project-card__text">Sistem tempahan untuk sebuah bengkel kereta rekaan. Pelanggan tempah slot melalui borang, pemilik urus semuanya dari dashboard admin.</p>
-
-            <p class="case__label">Apa yang ada</p>
+          <div>
+            <p class="project__meta"><span class="badge">Projek demo</span> <span class="project__kind">Web App</span></p>
+            <h2 id="ironvale-title">Ironvale Auto Works</h2>
+            <p class="project__text">Sistem tempahan untuk sebuah bengkel kereta rekaan. Pelanggan tempah slot melalui borang, pemilik urus semuanya dari dashboard admin.</p>
+            <p class="label">Apa yang ada</p>
             <ul class="ticks">
               <li>Borang tempahan untuk pelanggan</li>
               <li>Dashboard admin untuk pemilik</li>
               <li>Dua bahasa: BM dan English</li>
             </ul>
-
-            <p class="case__label">Dibina dengan</p>
+            <p class="label">Dibina dengan</p>
             <ul class="chips">
               <li>PHP</li>
               <li>MySQL</li>
@@ -365,14 +242,11 @@
               <li>CSS</li>
               <li>JavaScript</li>
             </ul>
-
-            <p class="project-card__more"><a class="link-arrow" href="services.html#app">Menunjukkan servis: Web App / Sistem</a></p>
+            <p class="project__more"><a class="link-arrow" href="services.html#app">Menunjukkan servis: Sistem web</a></p>
           </div>
         </article>
-        <!-- ============================ PROJECT 03 ============================ -->
-        <article data-reveal="snap" class="project-card" id="rfq-agent" data-service="ai" aria-labelledby="rfq-agent-title">
-
-          <div class="project-card__media">
+        <article class="project t-ai" id="rfq-agent" data-k="ai" aria-labelledby="rfq-agent-title" data-r>
+          <div class="project__media">
             <figure class="frame">
               <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i></div>
               <ul class="slides" aria-label="Kinetra RFQ AI Agent" tabindex="0">
@@ -390,31 +264,27 @@
                 </li>
               </ul>
             </figure>
-            <!-- Dots: filled in by work.js (one per slide). -->
             <div class="dots" hidden></div>
           </div>
 
-          <div class="project-card__body">
-            <p class="project__meta"><span class="badge">Projek demo</span> <span class="label">Automasi AI</span></p>
-            <h2 class="project-card__title" id="rfq-agent-title">Kinetra RFQ AI Agent</h2>
-            <p class="project-card__text">AI agent yang menyaring RFQ yang masuk dari website Kinetra, kemudian hantar notifikasi ke Telegram. Demo pertama menyuap demo ketiga: website dan automasi bekerja sebagai satu sistem.</p>
-
-            <p class="case__label">Apa yang ada</p>
+          <div>
+            <p class="project__meta"><span class="badge">Projek demo</span> <span class="project__kind">Automasi AI</span></p>
+            <h2 id="rfq-agent-title">Kinetra RFQ AI Agent</h2>
+            <p class="project__text">AI agent yang menyaring RFQ yang masuk dari website Kinetra, kemudian hantar notifikasi ke Telegram. Demo pertama menyuap demo ketiga: website dan automasi bekerja sebagai satu sistem.</p>
+            <p class="label">Apa yang ada</p>
             <ul class="ticks">
               <li>Menyaring RFQ yang masuk dengan sendiri</li>
               <li>Berjalan atas n8n self-hosted dalam Docker</li>
               <li>Hantar notifikasi ke Telegram</li>
             </ul>
-
-            <p class="case__label">Dibina dengan</p>
+            <p class="label">Dibina dengan</p>
             <ul class="chips">
               <li>n8n</li>
               <li>Docker</li>
               <li>LLM API</li>
               <li>Telegram</li>
             </ul>
-
-            <p class="project-card__more"><a class="link-arrow" href="services.html#ai">Menunjukkan servis: Automasi AI</a></p>
+            <p class="project__more"><a class="link-arrow" href="services.html#ai">Menunjukkan servis: Automasi AI</a></p>
           </div>
         </article>
       </div>
@@ -422,58 +292,66 @@
   </section>
 
   <!-- ============================ HOW DEMO 1 FEEDS DEMO 3 ============================ -->
-  <section class="section section--band" aria-labelledby="flow-title">
-    <div class="container">
-      <p class="section-tag" id="flow-title">Satu sistem, dari hujung ke hujung</p>
-      <ol class="flow">
-        <li data-reveal="snap" class="flow__step"><span class="flow__num">01</span> Website Kinetra</li>
-        <li data-reveal="snap" class="flow__step"><span class="flow__num">02</span> Borang RFQ</li>
-        <li data-reveal="snap" class="flow__step"><span class="flow__num">03</span> Workflow n8n</li>
-        <li data-reveal="snap" class="flow__step"><span class="flow__num">04</span> AI saring permintaan</li>
-        <li data-reveal="snap" class="flow__step"><span class="flow__num">05</span> Notifikasi Telegram</li>
+  <section class="section section--band" aria-labelledby="chain-title">
+    <div class="wrap">
+      <p class="eyebrow" data-r>Satu sistem, dari hujung ke hujung</p>
+      <h2 class="h2" id="chain-title" data-r>Demo pertama menyuap <em>demo ketiga.</em></h2>
+      <ol class="chain" data-r>
+        <li><span>01</span>Website Kinetra</li>
+        <li><span>02</span>Borang RFQ</li>
+        <li><span>03</span>Workflow n8n</li>
+        <li><span>04</span>AI saring permintaan</li>
+        <li><span>05</span>Notifikasi Telegram</li>
       </ol>
+    </div>
+  </section>
+
+  <!-- ============================ CLOSING CTA ============================ -->
+  <section class="section cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <p class="eyebrow" data-r>Mula di sini</p>
+      <h2 class="cta__big" id="cta-title" data-r><span>Ada idea?</span><span>Jom bina.</span></h2>
+      <p class="lead" data-r>Ceritakan apa yang anda fikirkan. Nak sebut harga, atau sekadar bertanya, dua-dua boleh.</p>
+      <a class="btn btn--main btn--big" href="https://wa.me/60196775621?text=Salam%2C%20saya%20nak%20bincang%20tentang%20satu%20projek." target="_blank" rel="noopener" data-magnet data-r>WhatsApp saya</a>
     </div>
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="container site-footer__inner">
-    <div class="site-footer__brand">
-      <svg class="site-footer__mark" width="34" height="42" aria-hidden="true"><use href="#mark"/></svg>
-      <p class="site-footer__name">Ramadhan Technology</p>
-      <p class="site-footer__by">oleh Muhammad Ramadhan</p>
-      <p class="site-footer__line">Website, sistem dan automasi AI. Dibina dari kosong, dari Malaysia.</p>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="./"><svg class="brand__mark" aria-hidden="true"><use href="#mark"/></svg><span>Ramadhan Technology</span></a>
+        <p class="footer__line">Website, sistem dan automasi AI. Dibina dari kosong, dari Malaysia.</p>
+      </div>
+      <nav class="footer__links" aria-label="Halaman">
+        <p class="footer__title">Halaman</p>
+        <a href="./">Utama</a>
+        <a href="services.html">Servis</a>
+        <a href="work.html">Kerja</a>
+        <a href="about.html">Tentang</a>
+        <a href="contact.html">Hubungi</a>
+      </nav>
+      <div class="footer__links">
+        <p class="footer__title">Ikuti</p>
+        <a href="https://www.tiktok.com/@muhamadramadhan5916" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://wa.me/60196775621?text=Salam%2C%20saya%20nak%20bincang%20tentang%20satu%20projek." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
     </div>
-
-    <nav class="site-footer__links" aria-label="Halaman">
-      <p class="label">Halaman</p>
-      <a class="footer-link" href="./">Utama</a>
-      <a class="footer-link" href="services.html">Servis</a>
-      <a class="footer-link" href="work.html">Kerja</a>
-      <a class="footer-link" href="about.html">Tentang</a>
-      <a class="footer-link" href="contact.html">Hubungi</a>
-    </nav>
-
-    <div class="site-footer__links">
-      <p class="label">Ikuti</p>
-      <a class="link-arrow" href="https://www.tiktok.com/@muhamadramadhan5916" target="_blank" rel="noopener">TikTok</a>
-    </div>
-
-    <div class="site-footer__legal">
-      <p>© 2026 Ramadhan Technology</p>
+    <div class="footer__legal">
+      <span>© 2026 Ramadhan Technology · oleh Muhammad Ramadhan · Malaysia</span>
+      <span>TikTok @muhamadramadhan5916</span>
       <!-- SSM REGISTRATION SLOT (hidden on purpose).
            Do NOT show this until the registration is confirmed active by the owner.
-           To show it: in src/partials/footer.php, fill in the number and move the <p> line below out of this comment.
-           <p>No. Pendaftaran SSM: [PLACEHOLDER: SSM number]</p>
+           To show it: fill in the number and move the <span> below out of this comment.
+           <span>No. Pendaftaran SSM: [PLACEHOLDER: SSM number]</span>
       -->
     </div>
   </div>
 </footer>
 
-<!-- Floating WhatsApp button, phones only (hidden from 45rem up, where the header button takes over).
-     Round icon button when the OFFICIAL WhatsApp icon is saved as assets/img/brand/whatsapp.svg
-     (download it from Meta's WhatsApp brand resources; use it unchanged). Without that file: a small text pill. -->
-<a class="fab fab--icon" href="https://wa.me/60196775621?text=Salam%2C%20saya%20nak%20bincang%20projek%20untuk%20bisnes%20saya." target="_blank" rel="noopener" aria-label="WhatsApp saya"><img src="../assets/img/brand/whatsapp.svg" width="30" height="30" alt=""></a>
+<!-- Floating WhatsApp button on every screen size. Official icon from assets/img/brand/whatsapp.svg (unchanged); text pill without it. -->
+<a class="fab" href="https://wa.me/60196775621?text=Salam%2C%20saya%20nak%20bincang%20tentang%20satu%20projek." target="_blank" rel="noopener" aria-label="WhatsApp saya"><img src="../assets/img/brand/whatsapp.svg" width="30" height="30" alt=""></a>
 
 </body>
 </html>

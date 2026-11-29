@@ -1,37 +1,10 @@
 /**
- * Work page: filter pills and screenshot dots (redesign, 2026-11-15).
+ * Work page: screenshot slider controls (arrows, dots, counter). The filter pills live in ui.js.
  * Loaded only on the Work page (main.js imports it when .project-grid exists).
- * Everything here is an extra: without it, all cards show and screenshots can still be swiped.
+ * Everything here is an extra: without it, screenshots can still be swiped.
  */
 export function initWork() {
-  initFilter();
-  document.querySelectorAll('.project-card__media').forEach(initSlider);
-}
-
-/** Filter pills: show only the cards of one service. */
-function initFilter() {
-  const bar = document.querySelector('.filter');
-  const cards = document.querySelectorAll('.project-card');
-  if (!bar || !cards.length) return;
-  bar.hidden = false;
-
-  bar.addEventListener('click', (event) => {
-    const button = event.target.closest('.filter__btn');
-    if (!button) return;
-    const wanted = button.dataset.filter;
-    bar.querySelectorAll('.filter__btn').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-    cards.forEach((card) => {
-      const show = wanted === 'all' || card.dataset.service === wanted;
-      card.hidden = !show;
-      // A card shown by the filter must be fully visible even if its scroll-reveal has not run yet
-      // (motion.css keeps [data-reveal] at opacity 0 until revealed).
-      if (show) {
-        card.style.opacity = '1';
-        card.style.transform = 'none';
-      }
-    });
-    if (window.ScrollTrigger) window.ScrollTrigger.refresh(); // page height changed
-  });
+  document.querySelectorAll('.project__media').forEach(initSlider);
 }
 
 /** One dot per slide; the dots scroll the slider, and scrolling (swipe) moves the active dot. */
