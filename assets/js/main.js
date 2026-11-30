@@ -5,7 +5,7 @@
  *   - everyone:                 header hide/show, live mockups, filters, flow steps, gallery drag,
  *                               WhatsApp message builder (assets/js/ui.js), Work page slider (work.js)
  *   - motion allowed + GSAP ok: entrance and scroll reveals, pointer parallax, magnetic buttons,
- *                               cursor dot, smooth scroll on desktop
+ *                               smooth scroll on desktop
  *   - reduced motion, GSAP missing, or any error: nothing moves and every element is visible.
  */
 import { initUi } from './ui.js';
@@ -69,7 +69,7 @@ if (reducedMotion || !gsap || !ScrollTrigger) {
   }
 }
 
-/** Mouse only: mockups follow the pointer in depth, buttons pull towards it, and a cursor dot. */
+/** Mouse only: mockups follow the pointer in depth, and buttons pull towards it. */
 function initPointerEffects() {
   const mocks = $$('.mock');
   if (mocks.length) {
@@ -82,15 +82,6 @@ function initPointerEffects() {
       });
     }, { passive: true });
   }
-
-  const dot = document.createElement('div');
-  dot.className = 'cursor';
-  dot.setAttribute('aria-hidden', 'true');
-  document.body.append(dot);
-  const moveX = gsap.quickTo(dot, 'x', { duration: 0.25, ease: 'power3' });
-  const moveY = gsap.quickTo(dot, 'y', { duration: 0.25, ease: 'power3' });
-  addEventListener('pointermove', (event) => { moveX(event.clientX); moveY(event.clientY); }, { passive: true });
-  document.addEventListener('pointerover', (event) => dot.classList.toggle('is-big', Boolean(event.target.closest('a, button, summary, label'))));
 
   $$('[data-magnet]').forEach((button) => {
     button.addEventListener('pointermove', (event) => {
