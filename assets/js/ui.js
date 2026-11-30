@@ -15,6 +15,7 @@ export function initUi({ animate }) {
   initFlow();
   initGallery();
   initBuilder();
+  initToTop();
 }
 
 /** Header slides away while scrolling down and comes back when scrolling up. */
@@ -212,4 +213,24 @@ function initBuilder() {
   builder.addEventListener('input', update);
   builder.addEventListener('change', update);
   update();
+}
+
+/** Back-to-top button: shows after 600px, its ring shows how far down the page you are. */
+function initToTop() {
+  const button = $('[data-to-top]');
+  if (!button) return;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    button.classList.toggle('is-on', scrollY > 600);
+    button.style.setProperty('--progress', max > 0 ? Math.min(1, scrollY / max).toFixed(3) : 0);
+  };
+  addEventListener('scroll', update, { passive: true });
+  update();
+  button.addEventListener('click', (event) => {
+    event.preventDefault();
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.__lenis && !reduce) window.__lenis.scrollTo(0, { duration: 1.2 });
+    else scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    $('.brand')?.focus({ preventScroll: true }); // keyboard users continue from the top
+  });
 }

@@ -62,7 +62,7 @@ if (reducedMotion || !gsap || !ScrollTrigger) {
     if (finePointer) initPointerEffects();
     window.__motionReady = true; // tells the safety timer in <head> that all is well
 
-    initSmoothScroll().catch((error) => console.warn('Smooth scroll not started:', error));
+    initSmoothScroll().then((lenis) => { window.__lenis = lenis; }).catch((error) => console.warn('Smooth scroll not started:', error));
   } catch (error) {
     console.error('Motion failed to start; showing the static page.', error);
     showEverything();

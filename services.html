@@ -41,7 +41,7 @@
 
   <!-- One stylesheet. It is generated from the six files in assets/css/ by tools/build.php
        (tokens, base, layout, components, sections, motion, in that order). Edit those, not site.css. -->
-  <link rel="stylesheet" href="assets/css/site.css?v=7e1e30cd">
+  <link rel="stylesheet" href="assets/css/site.css?v=1393225e">
 
   <!-- Runs before the page is drawn. Adds the class "js" to <html> so motion.css may hide elements that
        JavaScript will animate in. Skipped entirely when the visitor asked for reduced motion.
@@ -62,14 +62,14 @@
   <!-- Import map: makes the browser fetch the current version of every JavaScript module (see import_map() in tools/build.php). Must come before the first module script. -->
   <script type="importmap">{
     "imports": {
-        "assets/js/main.js": "assets/js/main.js?v=2210153c",
+        "assets/js/main.js": "assets/js/main.js?v=b477eb14",
         "assets/js/motion/smooth-scroll.js": "assets/js/motion/smooth-scroll.js?v=a37d7d11",
-        "assets/js/ui.js": "assets/js/ui.js?v=51615f4a",
+        "assets/js/ui.js": "assets/js/ui.js?v=bdfa8c1e",
         "assets/js/work.js": "assets/js/work.js?v=dd2cd858"
     }
 }</script>
   <!-- Our own code. type="module" scripts are deferred too and run after the two above. -->
-  <script type="module" src="assets/js/main.js?v=2210153c"></script>
+  <script type="module" src="assets/js/main.js?v=b477eb14"></script>
 </head>
 <body>
 
@@ -336,6 +336,12 @@
     </div>
   </div>
 </footer>
+
+<!-- Back to top: appears after scrolling down, the ring fills with how far down the page you are. Plain #top link without JavaScript. -->
+<a class="to-top" href="#top" data-to-top aria-label="Back to top">
+  <svg class="to-top__ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="100"/></svg>
+  <svg class="to-top__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
 
 <!-- Floating WhatsApp button on every screen size. Official icon from assets/img/brand/whatsapp.svg (unchanged); text pill without it. -->
 <a class="fab" href="https://wa.me/60196775621?text=Hi%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="WhatsApp me"><img src="assets/img/brand/whatsapp.svg" width="30" height="30" alt=""></a>
