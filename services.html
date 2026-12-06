@@ -41,7 +41,7 @@
 
   <!-- One stylesheet. It is generated from the six files in assets/css/ by tools/build.php
        (tokens, base, layout, components, sections, motion, in that order). Edit those, not site.css. -->
-  <link rel="stylesheet" href="assets/css/site.css?v=1393225e">
+  <link rel="stylesheet" href="assets/css/site.css?v=b1682e8b">
 
   <!-- Runs before the page is drawn. Adds the class "js" to <html> so motion.css may hide elements that
        JavaScript will animate in. Skipped entirely when the visitor asked for reduced motion.
@@ -174,6 +174,8 @@
             <li>Enquiry, quotation or booking forms</li>
             <li>Simple admin panel to update content</li>
           </ul>
+          <p class="kind__for"><strong>Good for:</strong> Factories, suppliers, contractors, clinics, agencies and professional firms.</p>
+          <p class="kind__demo"><a class="link-arrow" href="work.html#industrial">See the demo</a></p>
         </article>
         <article class="kind t-shop" id="shop" data-r>
           <div class="kind__art"><div aria-hidden="true" class="tile__art art-shop"><i></i><i></i><i></i></div></div>
@@ -185,6 +187,8 @@
             <li>Cart and order form</li>
             <li>Order list for you to manage</li>
           </ul>
+          <p class="kind__for"><strong>Good for:</strong> Home businesses, food and drink brands, and small shops that sell through TikTok and WhatsApp.</p>
+          <p class="kind__demo"><a class="link-arrow" href="work.html#kedai">See the demo</a></p>
         </article>
         <article class="kind t-wed" id="invitation" data-r>
           <div class="kind__art"><div aria-hidden="true" class="tile__art art-wed">R<br>&amp;<br>H</div></div>
@@ -196,6 +200,8 @@
             <li>Map link for Waze and Google Maps</li>
             <li>RSVP and wishes from guests</li>
           </ul>
+          <p class="kind__for"><strong>Good for:</strong> Weddings, engagements, aqiqah, reunions and company events.</p>
+          <p class="kind__demo"><a class="link-arrow" href="work.html#kadjemputan">See the demo</a></p>
         </article>
         <article class="kind t-com" id="community" data-r>
           <div class="kind__art"><div aria-hidden="true" class="tile__art art-com"><div><span>Zohor</span><span>1:12</span></div><div class="on"><span>Asar</span><span>4:34</span></div><div><span>Maghrib</span><span>7:12</span></div></div></div>
@@ -207,6 +213,8 @@
             <li>Activities and announcements</li>
             <li>Information for donations and contact</li>
           </ul>
+          <p class="kind__for"><strong>Good for:</strong> Masjid, surau, residents’ associations, schools and clubs.</p>
+          <p class="kind__demo"><a class="link-arrow" href="work.html#waktusolat">See the demo</a></p>
         </article>
         <article class="kind t-land" id="landing" data-r>
           <div class="kind__art"><div aria-hidden="true" class="tile__art art-land">Launch</div></div>
@@ -218,6 +226,8 @@
             <li>Fast to load from social media links</li>
             <li>Sign-up or WhatsApp button</li>
           </ul>
+          <p class="kind__for"><strong>Good for:</strong> Product launches, promotions, runs and events, course and programme sign-ups.</p>
+          <p class="kind__demo"><a class="link-arrow" href="work.html#larian">See the demo</a></p>
         </article>
       </div>
     </div>
@@ -237,6 +247,16 @@
           <li>Your data in one place, not scattered</li>
           <li>Opens in a browser, nothing to install</li>
         </ul>
+        <p class="label">For example</p>
+        <ul class="chips">
+          <li>Bookings and job cards</li>
+          <li>Stock, orders and deliveries</li>
+          <li>Leave, purchase and other approvals</li>
+          <li>Customer and supplier records</li>
+          <li>Dashboards and reports that update themselves</li>
+        </ul>
+        <p class="kind__for"><strong>Good for:</strong> Teams that run on Excel, paper forms and WhatsApp groups: workshops, warehouses, offices, factories.</p>
+        <p class="kind__demo"><a class="link-arrow" href="work.html#autoworks">See the demo</a></p>
       </article>
       <article class="big-card t-ai" id="ai" data-r>
         <div class="big-card__art"><div aria-hidden="true" class="tile__art art-ai"><b>Form</b><s></s><b>AI</b><s></s><b>Alert</b></div></div>
@@ -249,46 +269,83 @@
           <li>Enquiries and complaints sorted by themselves</li>
           <li>Notifications straight to your phone</li>
         </ul>
+        <p class="label">For example</p>
+        <ul class="chips">
+          <li>Incoming enquiries sorted by type and urgency</li>
+          <li>Reply drafts that a person checks before they are sent</li>
+          <li>Form and email details copied into your system</li>
+          <li>A daily summary sent to your phone</li>
+          <li>Alerts when stock runs low or a job is late</li>
+        </ul>
+        <p class="kind__for"><strong>Good for:</strong> Businesses that receive many enquiries or complaints, and teams that copy the same data between tools every day.</p>
+        <p class="kind__demo"><a class="link-arrow" href="work.html#rfq-agent">See the demo</a></p>
       </article>
     </div>
   </section>
 
+  <!-- ============================ WHICH ONE DO YOU NEED ============================ -->
+  <section class="section section--band" aria-labelledby="pick-title">
+    <div class="wrap">
+      <p class="eyebrow" data-r>Which one do you need?</p>
+      <h2 class="h2" id="pick-title" data-r>Start from your situation, <em>not from the technology.</em></h2>
+      <ul class="chooser" data-r>
+        <li><a href="#business"><span class="chooser__q">I want people to find my business and contact me.</span><span class="chooser__a">Business &amp; company</span></a></li>
+        <li><a href="#shop"><span class="chooser__q">I sell products, and the orders arrive in chats.</span><span class="chooser__a">Online shop</span></a></li>
+        <li><a href="#invitation"><span class="chooser__q">I have a wedding, aqiqah or event coming up.</span><span class="chooser__a">Digital invitation</span></a></li>
+        <li><a href="#community"><span class="chooser__q">Our masjid, surau or association needs a home online.</span><span class="chooser__a">Masjid &amp; community</span></a></li>
+        <li><a href="#landing"><span class="chooser__q">I have one campaign, product or registration to push.</span><span class="chooser__a">Landing page</span></a></li>
+        <li><a href="#app"><span class="chooser__q">Our work runs on Excel, paper and WhatsApp groups.</span><span class="chooser__a">Web systems</span></a></li>
+        <li><a href="#ai"><span class="chooser__q">We spend hours on the same replies and the same copy and paste.</span><span class="chooser__a">AI automation</span></a></li>
+      </ul>
+    </div>
+  </section>
 
-  <!-- ============================ HOW IT FITS TOGETHER ============================ -->
-  <section class="section section--band" aria-labelledby="flow-title" data-flow>
-    <div class="wrap flow__grid">
-      <div>
-        <p class="eyebrow" data-r>How it fits together</p>
-        <h2 class="h2" id="flow-title" data-r>Attract. Organise. <em>Automate.</em></h2>
-        <ol class="flow__steps">
-          <li class="flow__step is-on" data-s="0"><button type="button" aria-pressed="true"><strong><span>01</span> A website brings them in</strong><p>A customer finds you, likes what they see and sends an enquiry.</p></button></li>
-          <li class="flow__step" data-s="1"><button type="button" aria-pressed="false"><strong><span>02</span> A system keeps it in order</strong><p>The enquiry lands in your own system: orders, stock and customers in one place, not in ten chats.</p></button></li>
-          <li class="flow__step" data-s="2"><button type="button" aria-pressed="false"><strong><span>03</span> AI handles the repeat work</strong><p>Complaints and requests get sorted, answered and sent to the right person, straight to your phone.</p></button></li>
-        </ol>
-      </div>
-      <div class="screen" aria-hidden="true">
-        <div class="screen__bar"><i></i><i></i><i></i></div>
-        <div class="scene is-on" data-s="0">
-          <div class="s-site"><p class="big">Quality parts, delivered fast.</p><div class="form"><i></i><i></i><u>Send enquiry</u></div></div>
-        </div>
-        <div class="scene" data-s="1">
-          <h4>Orders · today</h4>
-          <table class="s-table">
-            <tr><th>No.</th><th>Customer</th><th>Status</th></tr>
-            <tr><td>#1043</td><td>New enquiry</td><td><span class="pill pill--new">New</span></td></tr>
-            <tr><td>#1042</td><td>Sample Trading</td><td><span class="pill">In progress</span></td></tr>
-            <tr><td>#1041</td><td>Demo Supplies</td><td><span class="pill pill--ok">Done</span></td></tr>
-            <tr><td>#1040</td><td>Example Sdn Bhd</td><td><span class="pill pill--ok">Done</span></td></tr>
-          </table>
-        </div>
-        <div class="scene" data-s="2">
-          <h4>Automation · live</h4>
-          <div class="s-alert">
-            <p>Incoming: “Wrong item sent, need a replacement”</p>
-            <p>AI: <b>Complaint · high priority</b> → Customer service</p>
-            <p class="tg">🔔 Telegram: new urgent complaint #1043. Open ticket →</p>
-          </div>
-        </div>
+  <!-- ============================ IN EVERY PROJECT ============================ -->
+  <section class="section" aria-labelledby="every-title">
+    <div class="wrap">
+      <p class="eyebrow" data-r>In every project</p>
+      <h2 class="h2" id="every-title" data-r>What you get, <em>whatever you choose.</em></h2>
+      <ul class="every" data-r>
+        <li><h3>Written from scratch</h3><p>Hand-written code made for you, not a template or a page builder, so it looks like nobody else’s.</p></li>
+        <li><h3>Phone first</h3><p>Most of your visitors arrive on a phone, often from TikTok or WhatsApp, so every page is designed for a phone first.</p></li>
+        <li><h3>Fast to open</h3><p>Light pages and compressed images, so the page opens quickly even on mobile data.</p></li>
+        <li><h3>Ready for Google</h3><p>Proper page titles and descriptions, a sitemap and structured data, so search engines understand your pages.</p></li>
+        <li><h3>Safe basics</h3><p>Passwords stored hashed, forms protected against spam and forged requests, and database queries written safely.</p></li>
+        <li><h3>Bahasa Melayu, English or both</h3><p>One language or two, with a switch between them.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================ QUESTIONS ============================ -->
+  <section class="section section--band" aria-labelledby="sfaq-title">
+    <div class="wrap">
+      <p class="eyebrow" data-r>Questions about the services</p>
+      <h2 class="h2" id="sfaq-title" data-r>Choosing the right one.</h2>
+      <div class="faq" style="margin-top:48px">
+        <details class="qa" data-r>
+          <summary>Website or landing page: which do I need?</summary>
+          <p>A landing page has one goal: one campaign, one product or one registration, on one page. A website has several pages and presents your whole business. Many people start with a landing page and grow it into a website later.</p>
+        </details>
+        <details class="qa" data-r>
+          <summary>Do I need a web system, or is Excel enough?</summary>
+          <p>If one person keeps a simple list, Excel is fine. A system starts to pay off when several people update the same files, approvals are chased on WhatsApp, or the same data lives in many places.</p>
+        </details>
+        <details class="qa" data-r>
+          <summary>Can a website, a system and AI work together?</summary>
+          <p>Yes, and that is where they help most. An enquiry from your website goes straight into your system, and an AI workflow sorts it and tells the right person. You can see this in the sample work: the supplier website feeds the RFQ agent.</p>
+        </details>
+        <details class="qa" data-r>
+          <summary>Can I update the content myself?</summary>
+          <p>Yes, if you need to. I add a simple admin panel so you can change text, photos, products or activities without touching code.</p>
+        </details>
+        <details class="qa" data-r>
+          <summary>What does AI automation actually do?</summary>
+          <p>It takes over repetitive steps: reading and sorting incoming messages, drafting replies, copying data between tools and sending notifications. You decide which steps a person must check before anything is sent.</p>
+        </details>
+        <details class="qa" data-r>
+          <summary>Do you only build for companies?</summary>
+          <p>No. Besides companies, I build for weddings and family events, masjid and surau, associations, schools, small shops and community events.</p>
+        </details>
       </div>
     </div>
   </section>
